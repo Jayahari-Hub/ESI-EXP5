@@ -18,10 +18,8 @@ To implement External Interrupt and Timer Interrupt using an Arduino UNO and obs
 - Jumper Wires
 
 # Circuit Diagram
+<img width="827" height="412" alt="image" src="https://github.com/user-attachments/assets/c901e3be-b8e9-4437-bc21-a1f4e79c5b38" />
 
----
-To upload
----
 
 # Procedure
 
@@ -70,10 +68,38 @@ To upload
 
 # Program
 
----
-To upload
----
+```
+volatile bool buttonState = false;
 
+void externalInterrupt() {
+  buttonState = true;
+}
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  // D2 is the external interrupt pin
+  pinMode(2, INPUT_PULLUP);
+
+  // Trigger when D2 changes from HIGH to LOW
+  attachInterrupt(
+    digitalPinToInterrupt(2),
+    externalInterrupt,
+    FALLING
+  );
+}
+
+void loop() {
+
+  if (digitalRead(2) == LOW) {
+    digitalWrite(LED_BUILTIN, HIGH);
+  } 
+  else {
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+}
+```
 # Observation
 
 | Activity | Expected Output |
@@ -82,6 +108,10 @@ To upload
 | Push Button Pressed | External ISR executes immediately |
 | Timer Running | Timer ISR executes periodically |
 | LED | Toggles/blinks according to ISR |
+
+# Output:
+<img width="1135" height="638" alt="image" src="https://github.com/user-attachments/assets/75d25b3e-fe75-4f95-b3ea-07b1ee3acd11" />
+<img width="1135" height="638" alt="image" src="https://github.com/user-attachments/assets/c41144e4-2bb5-4b2e-a1c6-ae24f6140e06" />
 
 # Result
 
